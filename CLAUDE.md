@@ -127,9 +127,21 @@ Die Frage beginnt immer mit „Schätzfrage: ".
 
 ## Zielumfang
 
-Mindestens **20 Fragen je Kombination** aus Stufe und Thema, davon
-**2 bis 3 Schätzfragen**, die am Ende des Blocks stehen. Die Reihenfolge in
-der Datei spielt keine Rolle — die App mischt bei jeder Runde neu.
+| Stufe | Fragen je Thema |
+|---|---|
+| `grundschule` | 100 — bei `politik` und `musik` 60 |
+| `unterstufe` | 100 |
+| `mittelstufe` | darf leer bleiben |
+| `erwachsene` | 30 |
+
+Je Block **2 bis 4 Schätzfragen**. Die Reihenfolge in der Datei spielt keine
+Rolle — die App mischt bei jeder Runde neu.
+
+Die Mittelstufe ist bewusst optional: Gespielt wird überwiegend mit Kindern
+und Erwachsenen. Wo sie schon gefüllt ist, bleibt sie stehen; neue Themen
+brauchen sie nicht. Bei `politik` und `musik` trägt der Stoff für
+Siebenjährige keine 100 sinnvollen Fragen — lieber 60 gute als 100 mit
+Füllfragen.
 
 ## Altersstufen kalibrieren
 
@@ -217,37 +229,6 @@ oder zu wenige Schätzfragen erscheinen als Warnung.
 
 Zusätzlich: `index.html` im Browser öffnen, eine Runde in der geänderten
 Kombination durchspielen, prüfen dass Vorlesen und Auflösen sauber klingen.
-
-<details><summary>Frühere Einzelprüfung, nur noch zur Referenz</summary>
-
-```bash
-node -e '
-const fs=require("fs");
-const D=eval("(function(){"+fs.readFileSync("fragen.js","utf8")+"return JEKAMI;})()");
-let n=0,s=0,fehler=[],gesehen={};
-D.stufen.forEach(st=>D.themen.forEach(th=>{
-  const qs=D.fragen[st.id] && D.fragen[st.id][th.id];
-  if(!qs){fehler.push("Block fehlt: "+st.id+"/"+th.id);return;}
-  if(qs.length<20)fehler.push(st.id+"/"+th.id+": nur "+qs.length+" Fragen");
-  qs.forEach(q=>{
-    n++;
-    if(q.schaetzfrage)s++;
-    if(!q.frage||!q.loesung)fehler.push("Unvollstaendig: "+(q.frage||"?"));
-    if(!q.schaetzfrage&&!(q.antworten&&q.antworten.length))
-      fehler.push("Ohne Antwort: "+q.frage);
-    if(q.antworten&&q.antworten.some(a=>a!==a.toLowerCase()))
-      fehler.push("Antwort nicht klein: "+q.frage);
-    const k=st.id+"|"+q.frage;
-    if(gesehen[k])fehler.push("Dublette in "+st.id+": "+q.frage);
-    gesehen[k]=1;
-  });
-}));
-console.log("Fragen:",n,"| Schaetzfragen:",s,"| Fehler:",fehler.length);
-fehler.forEach(f=>console.log("  -",f));
-process.exit(fehler.length?1:0);'
-```
-
-</details>
 
 ## Arbeitsweise
 
