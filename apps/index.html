@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://itunes.apple.com https://*.itunes.apple.com; img-src 'self' https://*.mzstatic.com; style-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App-Links">
+<meta name="theme-color" content="#f3f4f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)">
+<title>App-Links</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --grund: #f3f4f2;
+    --flaeche: #ffffff;
+    --linie: #dcdfdb;
+    --text: #1a1f22;
+    --leise: #5c666b;
+    --offen: #8f5200;
+    --offen-grund: #ffefd2;
+    --offen-linie: #e6b566;
+    --gut: #1f7043;
+    --aktion: #0b5c8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --grund: #14181b;
+      --flaeche: #1e2428;
+      --linie: #333c41;
+      --text: #edf0ef;
+      --leise: #a3aeb3;
+      --offen: #ffbe55;
+      --offen-grund: #3a2b10;
+      --offen-linie: #7d5c1e;
+      --gut: #6fd39b;
+      --aktion: #7cc7f0;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--grund);
+    color: var(--text);
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding:
+      max(28px, env(safe-area-inset-top))
+      max(24px, env(safe-area-inset-right))
+      max(40px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left));
+  }
+  .seite { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
+  h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
+  .stand { margin: 4px 0 0; color: var(--leise); }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .knopf {
+    min-height: 44px; padding: 0 16px; border-radius: 10px;
+    border: 1px solid var(--linie); background: var(--flaeche); color: var(--aktion); font-weight: 600;
+  }
+  .knopf[aria-pressed="true"] { background: var(--aktion); border-color: var(--aktion); color: var(--grund); }
+  .knopf:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid var(--aktion); outline-offset: 2px; }
+
+  .hinweis {
+    margin: 22px 0 0; padding: 14px 16px; border-radius: 12px;
+    background: var(--flaeche); border: 1px solid var(--linie); max-width: 74ch;
+  }
+  .hinweis.fehler { background: var(--offen-grund); border-color: var(--offen-linie); }
+
+  section { margin-top: 30px; }
+  h2 { font-size: 20px; margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; }
+  h2 .zahl { color: var(--leise); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  .liste {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  }
+  .app {
+    display: flex; align-items: stretch; min-width: 0;
+    background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; overflow: hidden;
+  }
+  .app.update { background: var(--offen-grund); border-color: var(--offen-linie); }
+  .app a {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+    padding: 12px 4px 12px 14px; color: inherit; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app a:active { opacity: .6; }
+  .bild {
+    flex: none; width: 56px; height: 56px; border-radius: 13px; overflow: hidden;
+    display: grid; place-items: center; background: var(--linie); color: var(--leise);
+    font-size: 22px; font-weight: 700;
+  }
+  .bild img { width: 100%; height: 100%; display: block; }
+  .angaben { min-width: 0; }
+  .name { font-weight: 650; overflow-wrap: anywhere; }
+  .version, .datum { font-size: 15px; color: var(--leise); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .update .version { color: var(--offen); font-weight: 600; }
+
+  .haken {
+    flex: none; width: 60px; border: 0; background: none; display: grid; place-items: center; padding: 0;
+  }
+  .haken span {
+    width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--leise);
+    display: grid; place-items: center; color: transparent;
+  }
+  .haken svg { width: 18px; height: 18px; }
+  .update .haken span { border-color: var(--offen); }
+  .haken[aria-pressed="true"] span { border-color: var(--gut); background: var(--gut); color: var(--flaeche); }
+  .haken:disabled { opacity: .35; }
+  .weg { color: var(--aktion); font-size: 15px; font-weight: 600; width: auto; padding: 0 14px; }
+
+  footer { margin-top: 36px; color: var(--leise); font-size: 15px; max-width: 74ch; }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header>
+    <div>
+      <h1>App-Links</h1>
+      <p class="stand" id="stand" role="status">Versionen werden abgefragt …</p>
+    </div>
+    <div class="knoepfe">
+      <button class="knopf" id="neu" type="button">Neu abfragen</button>
+      <button class="knopf" id="alle" type="button" disabled>Alle abhaken</button>
+      <button class="knopf" id="bearbeiten" type="button" aria-pressed="false">Ausblenden</button>
+    </div>
+  </header>
+
+  <p class="hinweis" id="start" hidden>
+    Diese Seite kann nicht auslesen, welche Version auf dem iPad installiert ist.
+    Hak eine App ab, sobald sie aktuell ist. Danach steht sie erst wieder oben, wenn eine neue Version erscheint.
+  </p>
+  <p class="hinweis fehler" id="fehler" hidden></p>
+
+  <section id="s-update" hidden><h2>Update verfügbar <span class="zahl"></span></h2><ul class="liste"></ul></section>
+  <section id="s-offen" hidden><h2>Noch nicht abgehakt <span class="zahl"></span></h2><ul class="liste"></ul></section>
+  <section id="s-aktuell" hidden><h2>Aktuell <span class="zahl"></span></h2><ul class="liste"></ul></section>
+  <section id="s-weg" hidden><h2>Ausgeblendet <span class="zahl"></span></h2><ul class="liste"></ul></section>
+
+  <footer>
+    Antippen öffnet die App-Store-Seite der App. Versionen und Symbole kommen direkt von Apple.
+    Die Haken bleiben nur auf diesem Gerät gespeichert.
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
